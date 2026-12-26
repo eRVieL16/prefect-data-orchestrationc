@@ -115,7 +115,7 @@ python sesi-07/02_task_and_flow_notifications.py
 
 > [!TIP]
 > **Integrasi Otomatis dengan File `.env`:**
-> Script sekarang otomatis memuat `DISCORD_WEBHOOK_URL` dari file [.env](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/.env) menggunakan `python-dotenv`.
+> Script sekarang otomatis memuat `DISCORD_WEBHOOK_URL` dari file `.env` menggunakan `python-dotenv`.
 > Cukup pastikan baris ini ada di file `.env` Anda:
 > ```env
 > DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/...

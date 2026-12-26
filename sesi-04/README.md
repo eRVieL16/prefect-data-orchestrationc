@@ -25,7 +25,7 @@
 Pastikan Prefect Server Anda aktif di terminal (`prefect server start`) dan dashboard terbuka di `http://127.0.0.1:4200`.
 
 ### Langkah 1: Daftarkan Variables & Secrets ke Prefect Server
-Jalankan file [01_setup_config.py](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-04/01_setup_config.py):
+Jalankan file [01_setup_config.py](01_setup_config.py):
 ```powershell
 python sesi-04/01_setup_config.py
 ```
@@ -34,7 +34,7 @@ python sesi-04/01_setup_config.py
 2. Buka [http://127.0.0.1:4200/blocks](http://127.0.0.1:4200/blocks) ➔ Anda akan melihat `payment-gateway-token` dan `dwh-database-password`.
 
 ### Langkah 2: Jalankan Pipeline Aman (Zero-Hardcode)
-Jalankan file [02_secure_pipeline.py](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-04/02_secure_pipeline.py):
+Jalankan file [02_secure_pipeline.py](02_secure_pipeline.py):
 ```powershell
 python sesi-04/02_secure_pipeline.py
 ```

@@ -35,7 +35,7 @@ results = [f.result() for f in futures]
 Pastikan Prefect Server Anda aktif di background (`prefect server start`) dan dashboard terbuka di `http://127.0.0.1:4200`.
 
 ### Langkah 1: Parameter & Subflow Modular
-Jalankan file [01_parameter_dan_subflow.py](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-03/01_parameter_dan_subflow.py):
+Jalankan file [01_parameter_dan_subflow.py](01_parameter_dan_subflow.py):
 ```powershell
 python sesi-03/01_parameter_dan_subflow.py
 ```
@@ -45,7 +45,7 @@ python sesi-03/01_parameter_dan_subflow.py
 3. Klik run tersebut, lalu perhatikan tab **Subflow Runs**. Anda akan melihat 3 subflow berbeda (`Jakarta-Pusat`, `Bandung-Dago`, `Surabaya-Barat`) yang masing-masing memiliki histori run-nya sendiri!
 
 ### Langkah 2: Benchmark Konkurensi `.map()`
-Jalankan file [02_konkurensi_mapping.py](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-03/02_konkurensi_mapping.py):
+Jalankan file [02_konkurensi_mapping.py](02_konkurensi_mapping.py):
 ```powershell
 python sesi-03/02_konkurensi_mapping.py
 ```

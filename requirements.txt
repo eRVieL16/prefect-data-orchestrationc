@@ -1,5 +1,6 @@
 # Prefect 3.x core
-prefect>=3.0.0
+# Sebelum 3.9.1, jadwal tidak pernah berjalan di server lokal kalau SQLAlchemy-nya versi 2.1
+prefect>=3.9.1
 
 # Data processing & storage (ringan & cepat untuk lokal ETL)
 duckdb>=1.0.0

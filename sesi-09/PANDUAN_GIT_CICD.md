@@ -41,7 +41,7 @@ graph LR
 
 ## 2. Keamanan: File `.gitignore` (Wajib Diperiksa Pertama!)
 
-Sebelum memasukkan file apa pun ke Git, periksa file [.gitignore](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/.gitignore). File ini memerintahkan Git agar **tidak pernah mengunggah** file sensitif atau file raksasa ke internet:
+Sebelum memasukkan file apa pun ke Git, periksa file [.gitignore](../.gitignore). File ini memerintahkan Git agar **tidak pernah mengunggah** file sensitif atau file raksasa ke internet:
 
 - `.venv/` (Folder virtual environment yang beratnya ratusan MB).
 - `.env` (File rahasia kredensial database dan Discord webhook token!).
@@ -157,7 +157,7 @@ Begitu proses `git push` selesai:
 ### Langkah 5: Eksperimen "Sengaja Merusak Kode" (Menguji Perlindungan CI)
 
 Untuk memahami nilai sejati dari CI/CD:
-1. Buka file [sesi-09/pipeline_code.py](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-09/pipeline_code.py).
+1. Buka file [sesi-09/pipeline_code.py](pipeline_code.py).
 2. Di fungsi `calculate_tax_and_discount`, ubah tarif pajak dari `0.11` menjadi `0.50` (50%).
 3. Jalankan commit dan push:
    ```powershell

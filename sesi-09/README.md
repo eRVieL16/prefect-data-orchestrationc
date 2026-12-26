@@ -88,7 +88,7 @@ Pastikan terminal Anda memiliki virtual environment `.venv` aktif.
 
 ---
 
-### Praktik 1: Eksplorasi Kode Pipeline ([sesi-09/pipeline_code.py](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-09/pipeline_code.py))
+### Praktik 1: Eksplorasi Kode Pipeline ([sesi-09/pipeline_code.py](pipeline_code.py))
 
 Jalankan pipeline pajak secara manual:
 
@@ -104,7 +104,7 @@ python sesi-09/pipeline_code.py
 
 ---
 
-### Praktik 2: Menjalankan Pytest Test Suite ([sesi-09/test_pipeline.py](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-09/test_pipeline.py))
+### Praktik 2: Menjalankan Pytest Test Suite ([sesi-09/test_pipeline.py](test_pipeline.py))
 
 Jalankan test suite menggunakan pytest dengan opsi verbose:
 
@@ -134,20 +134,20 @@ sesi-09/test_pipeline.py::test_financial_tax_pipeline_end_to_end PASSED  [100%]
 
 ---
 
-### Praktik 3: Memeriksa Workflow CI/CD ([.github/workflows/ci.yml](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/.github/workflows/ci.yml))
+### Praktik 3: Memeriksa Workflow CI/CD ([.github/workflows/ci.yml](../.github/workflows/ci.yml))
 
-Buka file [.github/workflows/ci.yml](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/.github/workflows/ci.yml) (atau duplikatnya di [sesi-09/github_ci_workflow.yml](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-09/github_ci_workflow.yml)).
+Buka file [.github/workflows/ci.yml](../.github/workflows/ci.yml) (atau duplikatnya di [sesi-09/github_ci_workflow.yml](github_ci_workflow.yml)).
 
 **Struktur Otomatisasi:**
 1. Berjalan di `ubuntu-latest` setiap ada `push` atau `pull_request` ke branch `main`/`master`.
 2. Menginstall dependensi dari `requirements.txt`.
-3. Memvalidasi sintaks kode Python (`py_compile`).
+3. Memvalidasi sintaks kode Python (`compileall`).
 4. Menjalankan seluruh test suite `pytest`.
 5. Memverifikasi apakah definisi Flow siap didaftarkan ke Prefect (*Deployability check*).
 
 > [!TIP]
 > **Panduan Lengkap Git & GitHub Actions untuk Pemula:**
-> Baca panduan langkah demi langkah [sesi-09/PANDUAN_GIT_CICD.md](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-09/PANDUAN_GIT_CICD.md) untuk mempelajari cara menghubungkan repositori lokal ini ke GitHub dan menyaksikan robot CI Actions berjalan secara live!
+> Baca panduan langkah demi langkah [sesi-09/PANDUAN_GIT_CICD.md](PANDUAN_GIT_CICD.md) untuk mempelajari cara menghubungkan repositori lokal ini ke GitHub dan menyaksikan robot CI Actions berjalan secara live!
 
 ---
 

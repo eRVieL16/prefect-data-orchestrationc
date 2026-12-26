@@ -33,7 +33,7 @@
 Pastikan Prefect Server Anda sedang berjalan di terminal (`prefect server start`) dan dashboard terbuka di `http://127.0.0.1:4200`.
 
 ### Langkah 1: Uji Coba Retries (Self-Healing)
-Jalankan file [01_retry_simulation.py](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-02/01_retry_simulation.py):
+Jalankan file [01_retry_simulation.py](01_retry_simulation.py):
 ```powershell
 python sesi-02/01_retry_simulation.py
 ```
@@ -45,7 +45,7 @@ python sesi-02/01_retry_simulation.py
 5. Buka dashboard UI di browser, klik run terbaru, perhatikan bagaimana task menampilkan riwayat attempt dan log peringatannya.
 
 ### Langkah 2: Uji Coba Caching (Performa Instan)
-Jalankan file [02_caching_demo.py](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-02/02_caching_demo.py):
+Jalankan file [02_caching_demo.py](02_caching_demo.py):
 ```powershell
 python sesi-02/02_caching_demo.py
 ```

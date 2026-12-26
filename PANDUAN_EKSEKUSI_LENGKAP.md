@@ -1,6 +1,6 @@
 # Panduan Eksekusi Lengkap: Masterclass Prefect 20 Jam (3.x)
 
-Panduan ini adalah modul operasional pendamping untuk [rencana-belajar-prefect-20-jam.md](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/rencana-belajar-prefect-20-jam.md). Dokumen ini memandu Anda langkah demi langkah dalam membangun portfolio orkestrasi data siap-produksi dengan prinsip 80/20.
+Panduan ini adalah modul operasional pendamping untuk [rencana-belajar-prefect-20-jam.md](rencana-belajar-prefect-20-jam.md). Dokumen ini memandu Anda langkah demi langkah dalam membangun portfolio orkestrasi data siap-produksi dengan prinsip 80/20.
 
 ---
 
@@ -70,7 +70,7 @@ Prefect tutor/
   # Menjalankan script flow
   python sesi-01/02_flow_dasar.py
   ```
-- **File Latihan:** [sesi-01/01_script_biasa.py](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-01/01_script_biasa.py) & [sesi-01/02_flow_dasar.py](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-01/02_flow_dasar.py).
+- **File Latihan:** [sesi-01/01_script_biasa.py](sesi-01/01_script_biasa.py) & [sesi-01/02_flow_dasar.py](sesi-01/02_flow_dasar.py).
 
 ---
 
@@ -144,9 +144,9 @@ Prefect tutor/
       )
   ```
 - **Praktik:**
-  1. [sesi-05/01_serve_single_deployment.py](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-05/01_serve_single_deployment.py): Single deployment dengan interval schedule dan parameter override via UI.
-  2. [sesi-05/02_multi_serve_deployment.py](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-05/02_multi_serve_deployment.py): Multi-deployment runner (`prefect.serve`) memadukan interval monitoring dan cron reconciliation.
-- **Panduan Detail:** Baca [sesi-05/README.md](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-05/README.md).
+  1. [sesi-05/01_serve_single_deployment.py](sesi-05/01_serve_single_deployment.py): Single deployment dengan interval schedule dan parameter override via UI.
+  2. [sesi-05/02_multi_serve_deployment.py](sesi-05/02_multi_serve_deployment.py): Multi-deployment runner (`prefect.serve`) memadukan interval monitoring dan cron reconciliation.
+- **Panduan Detail:** Baca [sesi-05/README.md](sesi-05/README.md).
 
 ---
 
@@ -154,40 +154,40 @@ Prefect tutor/
 - **Konsep:** Memisahkan penjadwal (*control plane*) dari mesin eksekutor (*data plane / execution environment*).
   - Alur: `Deployment Schedule` -> `Work Queue` -> `Work Pool` -> `Worker (Polling)` -> `Flow Run execution`.
 - **Perintah CLI & Praktik:**
-  1. [sesi-06/01_create_work_pool.py](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-06/01_create_work_pool.py): Membuat work pool tipe `process` via API/CLI.
-  2. [sesi-06/02_deploy_to_worker.py](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-06/02_deploy_to_worker.py): Mendaftarkan deployment `customer-churn-etl` ke `local-process-pool`.
-  3. [sesi-06/03_trigger_and_monitor.py](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-06/03_trigger_and_monitor.py): Membuka antrean run dan membuktikan ketahanan antrean saat worker belum/sedang aktif.
-- **Panduan Detail:** Baca [sesi-06/README.md](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-06/README.md).
+  1. [sesi-06/01_create_work_pool.py](sesi-06/01_create_work_pool.py): Membuat work pool tipe `process` via API/CLI.
+  2. [sesi-06/02_deploy_to_worker.py](sesi-06/02_deploy_to_worker.py): Mendaftarkan deployment `customer-churn-etl` ke `local-process-pool`.
+  3. [sesi-06/03_trigger_and_monitor.py](sesi-06/03_trigger_and_monitor.py): Membuka antrean run dan membuktikan ketahanan antrean saat worker belum/sedang aktif.
+- **Panduan Detail:** Baca [sesi-06/README.md](sesi-06/README.md).
 
 ---
 
 ### Sesi 7: Automations & Notifikasi
 - **Konsep:** Observabilitas otomatis & zero-noise alerting. Tidak perlu memantau UI 24/7.
 - **Praktik:**
-  1. [sesi-07/01_state_change_hook.py](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-07/01_state_change_hook.py): State change hook `on_failure` dengan generasi laporan insiden JSON.
-  2. [sesi-07/02_task_and_flow_notifications.py](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-07/02_task_and_flow_notifications.py): Task hook vs flow hook dan universal webhook card dispatcher (Slack / Discord).
-  3. [sesi-07/03_production_flow_with_automation.py](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-07/03_production_flow_with_automation.py): Pipeline kritis dengan tag `critical` untuk pengujian Prefect UI Automations (circuit-breaker auto-pause).
-- **Panduan Detail:** Baca [sesi-07/README.md](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-07/README.md).
+  1. [sesi-07/01_state_change_hook.py](sesi-07/01_state_change_hook.py): State change hook `on_failure` dengan generasi laporan insiden JSON.
+  2. [sesi-07/02_task_and_flow_notifications.py](sesi-07/02_task_and_flow_notifications.py): Task hook vs flow hook dan universal webhook card dispatcher (Slack / Discord).
+  3. [sesi-07/03_production_flow_with_automation.py](sesi-07/03_production_flow_with_automation.py): Pipeline kritis dengan tag `critical` untuk pengujian Prefect UI Automations (circuit-breaker auto-pause).
+- **Panduan Detail:** Baca [sesi-07/README.md](sesi-07/README.md).
 
 ---
 
 ### Sesi 8: Integrasi Data Stack (DuckDB & dbt)
 - **Konsep:** Pola modern ELT (Extract, Load, Transform in-warehouse) dan Data Quality Gatekeeping.
 - **Praktik:**
-  1. [sesi-08/01_duckdb_elt_pipeline.py](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-08/01_duckdb_elt_pipeline.py): Pipeline ELT berlapis (Raw -> Staging -> Business Analytics Mart) menggunakan DuckDB SQL.
-  2. [sesi-08/02_data_quality_tests.py](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-08/02_data_quality_tests.py): Data Quality Assertion tests (Unique, Not Null, Range checks) dengan circuit breaker dan notifikasi Discord saat data breach.
-  3. [sesi-08/03_dbt_architecture_pattern.py](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-08/03_dbt_architecture_pattern.py): Master ELT orchestrator menghubungkan API Ingest -> dbt build -> Reverse ETL/BI sync.
-- **Panduan Detail:** Baca [sesi-08/README.md](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-08/README.md).
+  1. [sesi-08/01_duckdb_elt_pipeline.py](sesi-08/01_duckdb_elt_pipeline.py): Pipeline ELT berlapis (Raw -> Staging -> Business Analytics Mart) menggunakan DuckDB SQL.
+  2. [sesi-08/02_data_quality_tests.py](sesi-08/02_data_quality_tests.py): Data Quality Assertion tests (Unique, Not Null, Range checks) dengan circuit breaker dan notifikasi Discord saat data breach.
+  3. [sesi-08/03_dbt_architecture_pattern.py](sesi-08/03_dbt_architecture_pattern.py): Master ELT orchestrator menghubungkan API Ingest -> dbt build -> Reverse ETL/BI sync.
+- **Panduan Detail:** Baca [sesi-08/README.md](sesi-08/README.md).
 
 ---
 
 ### Sesi 9: Praktik Produksi (Testing & CI/CD)
 - **Konsep:** Unit testing deterministik (`my_task.fn`), prinsip idempotency, dan otomatisasi CI/CD.
 - **Praktik:**
-  1. [sesi-09/pipeline_code.py](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-09/pipeline_code.py): Pipeline modular siap produksi dengan partition overwrite idempotency.
-  2. [sesi-09/test_pipeline.py](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-09/test_pipeline.py): Test suite `pytest` menguji task via `.fn` dan memvalidasi pencegahan data duplikat.
-  3. [.github/workflows/ci.yml](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/.github/workflows/ci.yml): GitHub Actions CI workflow untuk linting dan testing otomatis sebelum deploy.
-- **Panduan Detail:** Baca [sesi-09/README.md](file:///c:/Users/Rivaldi/Documents/Papal/Project/Prefect%20tutor/sesi-09/README.md).
+  1. [sesi-09/pipeline_code.py](sesi-09/pipeline_code.py): Pipeline modular siap produksi dengan partition overwrite idempotency.
+  2. [sesi-09/test_pipeline.py](sesi-09/test_pipeline.py): Test suite `pytest` menguji task via `.fn` dan memvalidasi pencegahan data duplikat.
+  3. [.github/workflows/ci.yml](.github/workflows/ci.yml): GitHub Actions CI workflow untuk linting dan testing otomatis sebelum deploy.
+- **Panduan Detail:** Baca [sesi-09/README.md](sesi-09/README.md).
 
 ---
 

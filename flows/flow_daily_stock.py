@@ -1,8 +1,12 @@
 """
 flows/flow_daily_stock.py
 =========================
-Versi Optimal Prefect 3.x dari Airflow DAG 'opt_daily_stock' (dag_daily_stock.py).
+Sinkronisasi stok setiap 2 menit dengan Prefect 3.x, dan dilewati kalau datanya tidak berubah.
 Dirancang untuk dijalankan di Prefect Server Lokal maupun Prefect Cloud.
+
+Tanpa pengaturan apa pun, flow ini berjalan dalam mode simulasi. Untuk memakai pipeline sungguhan:
+- STOCK_PIPELINE_MODULE: nama modul Python yang punya fungsi run_stock_daily(force, skip_on_no_change).
+- PYTHONPATH: folder tempat modul itu berada.
 
 Acuan Modul Pembelajaran: PANDUAN_EKSEKUSI_LENGKAP.md
 - Sesi 1: Mental model @flow & @task, logging terpusat, dan Flow Run.
@@ -16,26 +20,34 @@ Acuan Modul Pembelajaran: PANDUAN_EKSEKUSI_LENGKAP.md
 
 from __future__ import annotations
 
-import os
-import sys
 import argparse
+import importlib
+import logging
+import os
 from datetime import datetime
-from pathlib import Path
-from typing import Dict, Any, Optional
+from typing import Dict, Any
 
 # Prefect 3.x Imports
 from prefect import flow, task, get_run_logger
-from prefect.states import Completed, Failed
+from prefect.exceptions import MissingContextError
+from prefect.schedules import Cron
+from prefect.states import Completed
 from prefect.variables import Variable
 
-# --- Resolusi Path Modul & Dependensi Eksternal ---
-# Mengintegrasikan kode pipeline dari project airflow-DPS jika tersedia
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-AIRFLOW_DPS_DIR = PROJECT_ROOT.parent / "airflow-DPS"
+# --- Pengaturan ---
+# Kosong berarti mode simulasi. Kalau diisi tetapi modulnya tidak ada, flow gagal, bukan diam-diam simulasi.
+STOCK_PIPELINE_MODULE = os.environ.get("STOCK_PIPELINE_MODULE", "").strip()
 
-for p in [str(AIRFLOW_DPS_DIR), str(AIRFLOW_DPS_DIR / "src"), str(AIRFLOW_DPS_DIR / "src_opt")]:
-    if os.path.exists(p) and p not in sys.path:
-        sys.path.insert(0, p)
+# Setiap 2 menit dari jam 07:00 sampai 21:58 WIB
+STOCK_SCHEDULE = Cron("*/2 7-21 * * *", timezone="Asia/Jakarta")
+
+
+def get_safe_logger():
+    """Memakai logger Prefect di dalam flow run, atau logger biasa saat fungsi dipanggil langsung lewat .fn."""
+    try:
+        return get_run_logger()
+    except MissingContextError:
+        return logging.getLogger(__name__)
 
 
 # --- Sesi 7: Incident & Failure Hook ---
@@ -65,21 +77,11 @@ def task_sync_stock_daily(force: bool = False) -> Dict[str, Any]:
     Unit kerja terkecil (@task) untuk mengeksekusi sinkronisasi transaksi real-time stock.
     Menerapkan smart change detection (skip jika data hari ini tidak berubah).
     """
-    logger = get_run_logger()
+    logger = get_safe_logger()
     logger.info(f"Memulai sinkronisasi real-time stock (Parameter force={force})...")
 
-    # Cek apakah modul dari airflow-DPS tersedia
-    try:
-        from src_opt.pipelines.stock_pipeline import run_stock_daily
-        has_real_pipeline = True
-    except ImportError as e:
-        logger.warning(
-            f"Modul 'src_opt.pipelines.stock_pipeline' tidak ditemukan di sys.path ({e}). "
-            "Menjalankan mode simulasi deterministik untuk kebutuhan latihan/recall."
-        )
-        has_real_pipeline = False
-
-    if has_real_pipeline:
+    if STOCK_PIPELINE_MODULE:
+        run_stock_daily = importlib.import_module(STOCK_PIPELINE_MODULE).run_stock_daily
         try:
             # Jalankan pipeline asli
             # Di Airflow fungsi ini me-raise AirflowSkipException jika tidak ada perubahan
@@ -113,7 +115,7 @@ def task_sync_stock_daily(force: bool = False) -> Dict[str, Any]:
 
 # --- Sesi 1 & 3: Master Flow Orchestrator ---
 @flow(
-    name="opt-daily-stock-sync",
+    name="daily-stock-sync",
     description="Sinkronisasi real-time stock setiap 2 menit (Smart Skip jika data tidak berubah)",
     log_prints=True,
     on_failure=[handle_stock_sync_failure]
@@ -147,23 +149,23 @@ def start_serve_deployment():
     """
     Mendaftarkan deployment ke Prefect Server lokal secara terjadwal.
     Menjalankan proses runner di terminal:
-    - Cron: '*/2 7-21 * * *' (Setiap 2 menit dari jam 07:00 hingga 21:59)
+    - Cron: '*/2 7-21 * * *' (Setiap 2 menit dari jam 07:00 hingga 21:58)
     - Timezone: Asia/Jakarta (WIB)
     - Concurrency Limit: 1 (Meniru max_active_runs=1 di Airflow)
     """
     print("=" * 70)
     print("Mendaftarkan & Menjalankan Deployment Prefect 3.x:")
-    print(" - Flow Name   : opt-daily-stock-sync")
+    print(" - Flow Name   : daily-stock-sync")
     print(" - Deployment  : realtime-stock-sync-local")
-    print(" - Schedule    : Cron '*/2 7-21 * * *' (07:00 - 21:59 WIB)")
+    print(" - Schedule    : Cron '*/2 7-21 * * *' (07:00 - 21:58 WIB)")
     print(" - Concurrency : 1 run aktif pada satu waktu (max_active_runs=1)")
     print("=" * 70)
 
     daily_stock_flow.serve(
         name="realtime-stock-sync-local",
-        cron="*/2 7-21 * * *",
-        timezone="Asia/Jakarta",
-        tags=["opt", "realtime", "stock", "db-sync", "smart-skip"],
+        schedule=STOCK_SCHEDULE,
+        limit=1,
+        tags=["realtime", "stock", "db-sync", "smart-skip"],
         description="Deployment sinkronisasi stock real-time 2-menitan di Prefect Server lokal",
         parameters={"force": False}
     )
@@ -190,5 +192,5 @@ if __name__ == "__main__":
     else:
         # Jalankan eksekusi ad-hoc langsung (sesuai filosofi Pythonic Prefect)
         print("\nMenjalankan Prefect Flow secara ad-hoc (Direct Execution)...")
-        flow_state = daily_stock_flow(force=args.force)
+        flow_state = daily_stock_flow(force=args.force, return_state=True)
         print(f"Hasil Eksekusi Flow: {flow_state}\n")
